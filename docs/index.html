@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy linter: does your copy read as AI-written?</title>
+<meta name="description" content="Paste marketing copy and see the habits that make it read as AI-written: model vocabulary, staccato rhythm, mirrored lines, puffery, chatbot residue.">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #fff; --ink: #16181d; --muted: #5d6370; --line: #e3e1da;
+    --ok: #1f7a4d; --ok-bg: #e6f3ec; --warn: #8a5a00; --warn-bg: #fbf0d9; --bad: #a3271f; --bad-bg: #f9e3e1; --accent: #2b4cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
+  h2:first-child { margin-top: 0; }
+  .lead { color: var(--muted); max-width: 680px; margin: 0 0 32px; font-size: 18px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  label { font-weight: 600; }
+  .hint { color: var(--muted); font-size: 14px; margin: 4px 0 12px; }
+  textarea { width: 100%; min-height: 340px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 14px/1.55 inherit; font-family: inherit; background: #fbfbf9; color: var(--ink); }
+  select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 14px; background: #fff; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .score { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .pill { border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+  .bad { background: var(--bad-bg); color: var(--bad); } .ok { background: var(--ok-bg); color: var(--ok); } .warn { background: var(--warn-bg); color: var(--warn); }
+  ul.flags { list-style: none; padding: 0; margin: 0; }
+  ul.flags li { padding: 8px 10px; border-radius: 10px; margin-bottom: 6px; font-size: 14px; word-break: break-word; }
+  ul.flags.fail li { background: var(--bad-bg); }
+  ul.flags.hand li { background: #f3f2ee; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 40px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Does your copy read as AI-written?</h1>
+  <p class="lead">Readers spot generated copy by a few habits long before they notice a single buzzword: even rhythm, "not just X, it's Y", three-word staccato, a punchline after every paragraph. Paste a draft and see which ones it has.</p>
+
+  <div class="grid">
+    <section class="card">
+      <label for="text">Your draft</label>
+      <p class="hint">Plain text. Nothing leaves your browser.</p>
+      <div class="row">
+        <button data-example="ai">Example: AI draft</button>
+        <button data-example="human">Example: human draft</button>
+      </div>
+      <textarea id="text" spellcheck="false"></textarea>
+      <div class="row">
+        <label for="channel">Channel</label>
+        <select id="channel">
+          <option value="blog">Blog</option><option value="landing">Landing page</option><option value="linkedin">LinkedIn</option>
+          <option value="x">X</option><option value="email">Email</option><option value="ads">Ads</option>
+        </select>
+        <button class="primary" id="run">Check copy</button>
+      </div>
+    </section>
+    <section class="card" id="out"><p class="hint">Results appear here.</p></section>
+  </div>
+
+  <footer>
+    This is the browser version of the <code>copy-linter</code> skill from
+    <a href="https://github.com/paulythemarketer/claude-skills-for-marketers">claude-skills-for-marketers</a>.
+    The skill adds the rules for fixing each flag and a bounded rewrite loop for Claude; the Python script takes per-brand rules.
+  </footer>
+</main>
+
+<script src="rules.js"></script>
+<script src="lint.js"></script>
+<script>
+const EXAMPLES = {
+  ai: `In today's fast-paced world, restaurant managers need more than a spreadsheet — they need a partner.
+
+Our app is not just a scheduling tool, it's a complete solution. It streamlines your rota, ensuring every shift is covered on time. Fast. Simple. Reliable.
+
+Additionally, our robust dashboard showcases every shift in one place, highlighting the pivotal role of visibility in modern hospitality. It serves as a testament to our commitment to excellence.
+
+Studies show that teams who automate scheduling save time. In conclusion, we empower businesses to unlock growth. Let me know if you have questions!`,
+  human: `Most rota problems start on Thursday afternoon, not on Saturday night. That's when the manager posts next week's schedule in the group chat, two people reply that they swapped shifts last week, and nobody remembers who agreed to what.
+
+We see this a lot in restaurants with 15 to 40 staff on rotating shifts. The schedule itself is fine. The trouble is the dozen small changes after it goes out (and the three versions of it saved in three different phones).
+
+So we moved the swaps into the schedule. When someone wants to trade a shift, the request waits for one approval from the manager, and the rota everyone sees updates at once. Saturday stays boring.
+
+It won't stop someone calling in sick, and it doesn't replace a good manager. It does take the group-chat archaeology out of the week, which in most of the kitchens we talk to is where the real hours go.
+
+If Thursday afternoons sound familiar, book 20 minutes and bring last week's rota.`
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LABEL = { acronyms: "Acronyms / 1k words", nominal: "Nominalisations / 1k", you: "You / your / 1k", contractions: "Contractions / 1k",
+  sent_mean: "Avg sentence length", long_pct: "% long sentences (30+)", short_pct: "% short sentences (≤8)", hedges: "Hedges / 1k", words: "Words" };
+function run() {
+  const r = copyLint(document.getElementById("text").value, document.getElementById("channel").value, window.LINT_RULES);
+  const generic = 6;
+  const specific = r.manual.slice(0, r.manual.length - generic);
+  const misses = r.corridors.filter(c => !c.ok).length;
+  const range = c => `${c.low === null ? "" : c.low}${c.low !== null && c.high !== null ? "–" : c.low === null ? "≤ " : "+"}${c.high === null ? "" : c.high}`;
+  document.getElementById("out").innerHTML = `
+    <div class="score">
+      <span class="pill ${r.fails.length ? "bad" : "ok"}">${r.fails.length} hard ${r.fails.length === 1 ? "fail" : "fails"}</span>
+      <span class="pill ${specific.length ? "warn" : "ok"}">${specific.length} to check</span>
+      <span class="pill" style="background:#efeee9">${r.words} words</span>
+    </div>
+    <h2>Hard fails</h2>
+    ${r.fails.length ? `<ul class="flags fail">${r.fails.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : `<p class="hint">None. Nice.</p>`}
+    ${specific.length ? `<h2>Check by hand</h2><ul class="flags hand">${specific.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+    <h2>Corridors</h2>
+    ${r.corridors.length ? `<table>${r.corridors.map(c => `<tr><td>${LABEL[c.metric] || c.metric}</td><td class="num">${c.value}</td><td class="num hint">target ${range(c)}</td><td><span class="pill ${c.ok ? "ok" : "warn"}">${c.ok ? "OK" : "Miss"}</span></td></tr>`).join("")}</table>`
+      : `<p class="hint">Skipped: rates are noise under 150 words.</p>`}
+    <h2>Always check</h2>
+    <ul class="flags hand">${r.manual.slice(-generic).map(f => `<li>${esc(f)}</li>`).join("")}</ul>`;
+}
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("channel").addEventListener("change", run);
+document.querySelectorAll("[data-example]").forEach(b => b.addEventListener("click", () => { document.getElementById("text").value = EXAMPLES[b.dataset.example]; run(); }));
+document.getElementById("text").value = EXAMPLES.ai; run();
+</script>
+</body>
+</html>
