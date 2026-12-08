@@ -1,0 +1,62 @@
+CARD 1 · cover
+Kicker: Restaurant rotas · 5 habits
+Headline: A rota that survives Saturday
+Body: Most rota problems start on Thursday.
+CTA:
+Visual: UI mock: next week's rota, 24 staff across 7 days, one Saturday shift flagged in amber. Swipe cue arrow bottom right.
+Alt: Weekly rota with 24 staff and one uncovered Saturday shift.
+
+CARD 2 · step
+Kicker: 01
+Headline: Publish the rota by Wednesday
+Body: Two extra days give people time to swap before the week starts, not on the morning of the shift.
+CTA:
+Visual: Calendar with Wednesday circled and "rota out" written on it.
+Alt: Calendar showing the rota published on Wednesday.
+
+CARD 3 · step
+Kicker: 02
+Headline: Let staff swap, with one approval
+Body: Swaps happen anyway. When they need one manager tap, the rota everyone sees stays true.
+CTA:
+Visual: UI mock: swap request from Sam to Priya for Friday 18:00, one green approve button.
+Alt: Shift swap request waiting for one approval.
+
+CARD 4 · step
+Kicker: 03
+Headline: Keep one version
+Body: Kill the photo of the printed rota.
+CTA:
+Visual: Three phone screenshots of different rotas, crossed out, next to one live rota.
+Alt: Three outdated rota photos replaced by one live rota.
+
+CARD 5 · step
+Kicker: 04
+Headline: Plan Saturday from last Saturday
+Body: Covers on the same night last month tell you how many people you need on the floor better than a guess does.
+CTA:
+Visual: Bar chart: covers per hour last Saturday, peak of 140 at 20:00 highlighted.
+Alt: Last Saturday's covers per hour peaking at 140.
+
+CARD 6 · step
+Kicker: 05
+Headline: Ask who wants extra hours
+Body: A standing list fills a sick call in minutes.
+CTA:
+Visual: Chat bubble: "I can do tonight" under a shift alert for 17:00.
+Alt: Staff member picking up an open shift.
+
+CARD 7 · bridge
+Kicker:
+Headline: All five in one app
+Body: Build the rota in 10 minutes, approve swaps from your phone and see who is on tonight.
+CTA: Try it free for 14 days.
+Visual: Type only on brand colour, "10 minutes" set large.
+Alt: Build a rota in 10 minutes.
+
+CAPTION
+The rota rarely breaks on Saturday night. It breaks on Thursday, when two swaps get agreed in the hallway and nobody writes them down.
+
+We asked managers who run 15 to 40 people on rotating shifts what keeps their weekend calm. None of these habits need new software. Each one removes a reason to rebuild the schedule at 11 pm.
+
+Swipe through, and keep the last card if your rota still lives in a group chat.
